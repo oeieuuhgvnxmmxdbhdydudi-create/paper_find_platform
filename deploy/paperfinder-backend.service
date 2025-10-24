@@ -1,0 +1,16 @@
+[Unit]
+Description=PaperFinder Backend (FastAPI)
+After=network.target
+
+[Service]
+WorkingDirectory=/opt/paperfinder/backend
+EnvironmentFile=/opt/paperfinder/backend/.env
+ExecStart=/opt/paperfinder/backend/.venv/bin/uvicorn app:app --host 127.0.0.1 --port 8000 --workers 2
+Restart=always
+User=www-data
+Group=www-data
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
